@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma viagem, aos poucos 🤍</title>
+<meta name="description" content="Tiradentes nos espera">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDE4D3;
+    --bg-card:#F8F4EA;
+    --bg-locked:#E1D7C2;
+    --ink:#3A2E22;
+    --ink-soft:#6B5D4C;
+    --oxide:#9C4A2E;
+    --oxide-dark:#7A3620;
+    --gold:#B8935A;
+    --indigo:#33465A;
+    --green:#5A7A5C;
+    --line:#D8CCB4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 20px 40px;
+    text-align:center;
+    background:linear-gradient(180deg,#F8F4EA 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .route{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-bottom:28px;
+  }
+  .route svg{display:block;}
+  .route-label{
+    font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:500;
+  }
+  .hero-eyebrow{
+    font-family:'Caveat',cursive;
+    font-size:22px;color:var(--oxide);
+    margin:0 0 6px;font-weight:600;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(28px,7vw,38px);
+    margin:0 0 10px;
+    color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .hero p.sub{
+    font-size:15px;color:var(--ink-soft);margin:0 0 30px;
+  }
+  .countdown{
+    display:inline-flex;gap:18px;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 26px;
+  }
+  .countdown .unit{text-align:center;}
+  .countdown .num{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:26px;color:var(--oxide);display:block;line-height:1;
+  }
+  .countdown .lbl{
+    font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+  .hero-note{
+    margin-top:22px;font-size:13px;color:var(--ink-soft);
+  }
+
+  /* ---------- MAIN / DAYS ---------- */
+  main{padding:36px 0 0;}
+  .day{margin-bottom:44px;}
+  .day-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:16px;padding-bottom:10px;
+    border-bottom:2px solid var(--oxide);
+  }
+  .day-head h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin:0;
+    color:var(--ink);
+  }
+  .day-head .today-badge{
+    font-size:10px;text-transform:uppercase;letter-spacing:.06em;
+    background:var(--oxide);color:#fff;
+    padding:3px 9px;border-radius:20px;font-weight:600;
+  }
+
+  .item{
+    display:flex;gap:14px;
+    margin-bottom:10px;
+  }
+  .item .time-col{
+    width:52px;flex-shrink:0;padding-top:14px;text-align:right;
+    font-size:12px;font-weight:600;color:var(--ink-soft);
+  }
+  .item .stem-col{
+    width:20px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;
+  }
+  .item .dot{
+    width:10px;height:10px;border-radius:50%;margin-top:18px;flex-shrink:0;
+    background:var(--gold);
+  }
+  .item .stem{
+    width:2px;flex:1;background:var(--line);min-height:6px;
+  }
+  .item .card{
+    flex:1;background:var(--bg-card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;
+  }
+  .item .card h3{
+    font-family:'Fraunces',serif;font-weight:500;font-size:15.5px;
+    margin:0 0 4px;color:var(--ink);
+  }
+  .item .card p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  /* locked state */
+  .item.locked .dot{background:var(--bg-locked);border:2px solid var(--line);}
+  .item.locked .card{
+    background:var(--bg-locked);border-style:dashed;
+    display:flex;align-items:center;gap:10px;
+  }
+  .item.locked .card .lock-icon{flex-shrink:0;opacity:.55;}
+  .item.locked .card .lock-text{flex:1;}
+  .item.locked .card h3{
+    font-size:13.5px;color:var(--ink-soft);font-weight:500;
+    font-family:'Inter',sans-serif;margin:0;
+  }
+  .item.locked .card .unlock-in{
+    font-size:11px;color:var(--ink-soft);opacity:.8;margin-top:2px;
+  }
+
+  /* secret card (Saturday night) */
+  .secret .card{
+    background:var(--indigo);border:none;
+    text-align:center;padding:26px 20px;
+  }
+  .secret .card .secret-icon{margin-bottom:8px;}
+  .secret .card h3{
+    color:#F3EFE4;font-size:17px;font-family:'Fraunces',serif;font-weight:500;
+    margin:0 0 6px;
+  }
+  .secret .card p{color:#C7CFD8;font-size:12.5px;}
+  .secret .dot{background:var(--indigo);}
+
+  /* before-trip empty state */
+  .prelude{
+    text-align:center;padding:40px 20px 10px;color:var(--ink-soft);font-size:13.5px;
+  }
+
+  /* footer */
+  footer{
+    text-align:center;padding:50px 20px 10px;
+  }
+  footer .sign{
+    font-family:'Caveat',cursive;font-size:24px;color:var(--oxide);
+  }
+
+  @media(max-width:400px){
+    .countdown{gap:12px;padding:16px 18px;}
+    .countdown .num{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="route" aria-hidden="true">
+      <svg width="220" height="30" viewBox="0 0 220 30">
+        <circle cx="10" cy="15" r="4" fill="#9C4A2E"/>
+        <line x1="16" y1="15" x2="204" y2="15" stroke="#B8935A" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <circle cx="210" cy="15" r="4" fill="#9C4A2E"/>
+        <path d="M204 15 l-6 -4 v8 z" fill="#9C4A2E"/>
+      </svg>
+    </div>
+    <p class="hero-eyebrow">um fim de semana só nosso</p>
+    <h1 id="heroTitle">Tiradentes nos espera</h1>
+    <p class="sub" id="heroSub">03 a 05 de julho</p>
+
+    <div class="countdown" id="countdown">
+      <div class="unit"><span class="num" id="cd-days">–</span><span class="lbl">dias</span></div>
+      <div class="unit"><span class="num" id="cd-hours">–</span><span class="lbl">horas</span></div>
+      <div class="unit"><span class="num" id="cd-mins">–</span><span class="lbl">min</span></div>
+    </div>
+    <p class="hero-note" id="heroNote">até a gente sair de Divinópolis</p>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <p class="sign">com todo o meu carinho</p>
+</footer>
+
+<script>
+/* ============ CONFIGURAÇÃO ============ */
+// Ajuste aqui se quiser trocar algo rapidamente
+const DEPARTURE = '2026-07-03T17:00:00-03:00'; // saída de Divinópolis
+
+const TRIP = [
+  {
+    id: 'sexta',
+    label: 'Sexta-feira · 03 de julho',
+    dateKey: '2026-07-03',
+    items: [
+      {
+        time: '17:00',
+        unlockAt: '2026-07-03T17:00:00-03:00',
+        title: 'Partida de Divinópolis',
+        desc: 'Começamos! Bora encher o tanque de estrada e conversa boa até Tiradentes.'
+      },
+      {
+        time: '20:30',
+        unlockAt: '2026-07-03T17:00:00-03:00',
+        title: 'Chegada e check-in',
+        desc: 'Travessa Francisco Pereira de Morais, 30 — bem no coração de Tiradentes.'
+      },
+      {
+        time: '21:00',
+        unlockAt: '2026-07-03T17:00:00-03:00',
+        title: 'Jantar de chegada',
+        desc: 'A gente decide na hora: Noi Tre Pizzeria, Atrás da Matriz ou O Provençal. Três opções, todas boas.'
+      }
+    ]
+  },
+  {
+    id: 'sabado',
+    label: 'Sábado · 04 de julho',
+    dateKey: '2026-07-04',
+    items: [
+      {
+        time: '09:00',
+        unlockAt: '2026-07-04T07:00:00-03:00',
+        title: 'Café da manhã',
+        desc: 'Devagar, sem pressa nenhuma — hoje o dia é especial.'
+      },
+      {
+        time: '10:00',
+        unlockAt: '2026-07-04T07:00:00-03:00',
+        title: 'Passeio em Bichinho',
+        desc: 'Um vilarejo de artistas a poucos minutos daqui, cheio de ateliês e coisas bonitas pra descobrir.'
+      },
+      {
+        time: '12:30',
+        unlockAt: '2026-07-04T11:00:00-03:00',
+        title: 'Piquenique no Jardim Trindade',
+        desc: 'Vinhos, queijos, pães artesanais e a Serra de São José no horizonte. Já está tudo reservado.'
+      },
+      {
+        time: '14:30',
+        unlockAt: '2026-07-04T14:00:00-03:00',
+        title: 'Centro histórico de Tiradentes',
+        desc: 'Ruas de pedra, igrejas barrocas e aquele clima colonial que só essa cidade tem.'
+      },
+      {
+        time: '16:30',
+        unlockAt: '2026-07-04T16:00:00-03:00',
+        title: 'Pausa na pousada',
+        desc: 'Hora de respirar, tomar um banho gostoso e se arrumar com calma.'
+      },
+      {
+        time: '19:00',
+        unlockAt: '2026-07-04T17:00:00-03:00',
+        title: '🤍 Surpresa',
+        desc: 'Tem uma coisa especial guardada pra essa noite. Essa parte você só descobre ao vivo.',
+        secret: true
+      }
+    ]
+  },
+  {
+    id: 'domingo',
+    label: 'Domingo · 05 de julho',
+    dateKey: '2026-07-05',
+    items: [
+      {
+        time: '08:00',
+        unlockAt: '2026-07-05T07:00:00-03:00',
+        title: 'Café da manhã',
+        desc: 'Um último café com calma antes de seguir viagem.'
+      },
+      {
+        time: '09:30',
+        unlockAt: '2026-07-05T09:00:00-03:00',
+        title: 'Parada na cachoeira',
+        desc: 'Uma paradinha rápida no caminho, bem pertinho da estrada — só pra apreciar a vista, sem trilha nenhuma.'
+      },
+      {
+        time: '10:00',
+        unlockAt: '2026-07-05T09:00:00-03:00',
+        title: 'Volta para Divinópolis',
+        desc: 'De volta pra casa com o coração cheio de um fim de semana inteiro só nosso.'
+      }
+    ]
+  }
+];
+
+/* ============ LÓGICA ============ */
+const lockSVG = `<svg class="lock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const secretSVG = `<svg class="secret-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F3EFE4" stroke-width="1.6"><path d="M20 6L9 17l-5-5"/></svg>`.replace('path d="M20 6L9 17l-5-5"', 'path d="M12 2 L14 9 L21 9 L15.5 13.5 L17.5 20.5 L12 16.5 L6.5 20.5 L8.5 13.5 L3 9 L10 9 Z"');
+
+function todayKey(){
+  const d = new Date();
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
+function fmtCountdown(ms){
+  const totalMin = Math.max(0, Math.floor(ms/60000));
+  const days = Math.floor(totalMin/1440);
+  const hours = Math.floor((totalMin%1440)/60);
+  const mins = totalMin%60;
+  return {days, hours, mins};
+}
+
+function renderHero(){
+  const now = new Date();
+  const dep = new Date(DEPARTURE);
+  const diff = dep - now;
+
+  if(diff > 0){
+    const {days,hours,mins} = fmtCountdown(diff);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = hours;
+    document.getElementById('cd-mins').textContent = mins;
+    document.getElementById('heroNote').textContent = 'até a gente sair de Divinópolis';
+  } else {
+    document.getElementById('countdown').style.display = 'none';
+    document.getElementById('heroNote').textContent = 'a viagem já começou 🤍';
+  }
+}
+
+function renderApp(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  const now = new Date();
+  const dep = new Date(DEPARTURE);
+
+  if(now < dep){
+    const p = document.createElement('div');
+    p.className = 'prelude';
+    p.textContent = 'o roteiro vai aparecendo aos poucos, dia a dia 🤍';
+    app.appendChild(p);
+    return;
+  }
+
+  const tKey = todayKey();
+
+  TRIP.forEach(day => {
+    const dayEl = document.createElement('section');
+    dayEl.className = 'day';
+
+    const head = document.createElement('div');
+    head.className = 'day-head';
+    head.innerHTML = `<h2>${day.label}</h2>` + (day.dateKey === tKey ? `<span class="today-badge">hoje</span>` : '');
+    dayEl.appendChild(head);
+
+    day.items.forEach((item, idx) => {
+      const unlockDate = new Date(item.unlockAt);
+      const isUnlocked = now >= unlockDate;
+      const isLast = idx === day.items.length - 1;
+
+      const row = document.createElement('div');
+      row.className = 'item' + (isUnlocked ? '' : ' locked') + (item.secret ? ' secret' : '');
+
+      const timeCol = `<div class="time-col">${item.time}</div>`;
+      const stemCol = `<div class="stem-col"><div class="dot"></div>${isLast ? '' : '<div class="stem"></div>'}</div>`;
+
+      let cardHTML;
+      if(isUnlocked){
+        cardHTML = `<div class="card"><h3>${item.title}</h3><p>${item.desc}</p></div>`;
+      } else {
+        const remain = unlockDate - now;
+        const {days,hours,mins} = fmtCountdown(remain);
+        let remainStr;
+        if(days > 0) remainStr = `libera em ${days}d ${hours}h`;
+        else if(hours > 0) remainStr = `libera em ${hours}h ${mins}min`;
+        else remainStr = `libera em ${mins}min`;
+        cardHTML = `<div class="card">${lockSVG}<div class="lock-text"><h3>ainda não é hora</h3><div class="unlock-in">${remainStr}</div></div></div>`;
+      }
+
+      row.innerHTML = timeCol + stemCol + cardHTML;
+      dayEl.appendChild(row);
+    });
+
+    app.appendChild(dayEl);
+  });
+}
+
+function tick(){
+  renderHero();
+  renderApp();
+}
+
+tick();
+setInterval(tick, 30000); // atualiza a cada 30s
+</script>
+
+</body>
+</html>
